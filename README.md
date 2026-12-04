@@ -14,6 +14,7 @@ All logos, trademarks and marketing material relating to Lookout belong solely t
 [Credentials](#credentials)
 [Compatibility](#compatibility)
 [Usage](#usage)
+[Releasing](#releasing)
 [Resources](#resources)
 
 ## Installation
@@ -56,6 +57,36 @@ Requires n8n with community node support and `n8nNodesApiVersion` 1.
 ## Usage
 
 Select a resource, then an operation. List operations accept pagination filters (`page`, `per`) and any endpoint-specific filters. Refer to the [Lookout API reference](https://developers.thelookoutway.com/reference) for the fields each endpoint accepts.
+
+## Releasing
+
+Publishing runs in GitHub Actions. Pushing a version tag starts `.github/workflows/publish.yml`, which checks that the tag matches the version in `package.json`, installs dependencies, and runs `npm run release`. That command lints, builds, and publishes to npm with provenance enabled.
+
+npm records the provenance attestation against this repository, commit, and workflow. The publish job requests `id-token: write` so GitHub signs the attestation through its OIDC provider. Provenance requires a public repository and a public package.
+
+One-time npm setup:
+
+1. Publish the package once so it exists on npmjs.com. Use a granular access token stored as the `NPM_TOKEN` repository secret for this first publish.
+2. In the package settings on npmjs.com, open Publish access, then Trusted Publishers, and add a GitHub Actions publisher for owner `cwancy`, repository `n8n-nodes-lookout`, and workflow `publish.yml`.
+3. After the first trusted publishing run succeeds, revoke the temporary token and delete the `NPM_TOKEN` secret. The workflow falls back to OIDC when the secret is absent.
+
+The workflow keeps the `NPM_TOKEN` path optional, so a token can still be used as a fallback. A token must be a granular access token with read and write access to this package; npm requires 2FA bypass or an automation token when the account enforces 2FA.
+
+To publish a release:
+
+```bash
+npm run release
+```
+
+The command lints, builds, prompts for a version bump, updates `CHANGELOG.md`, commits, tags, pushes the tag, and creates a GitHub release. The tag push triggers the publish workflow. The GitHub release step needs either a `GITHUB_TOKEN` environment variable or an authenticated `gh` CLI.
+
+Do not run `npm publish` directly. The `prepublishOnly` hook blocks direct publishing so releases go through the workflow and carry a provenance statement.
+
+Verify a published version with:
+
+```bash
+npm audit signatures
+```
 
 ## Resources
 
