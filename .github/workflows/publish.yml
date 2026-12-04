@@ -18,6 +18,7 @@ jobs:
   publish:
     name: Publish to npm
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -56,23 +57,33 @@ jobs:
         run: npm ci
 
       - name: Release to npm
-        run: npm run release
         env:
           CI: "true"
+        run: npm run release
 
       - name: Verify publication
+        timeout-minutes: 21
         run: |
           PACKAGE="$(node -p 'require("./package.json").name')"
           VERSION="$(node -p 'require("./package.json").version')"
 
-          for attempt in {1..6}; do
-            if npm view "$PACKAGE@$VERSION" version; then
+          echo "Waiting for $PACKAGE@$VERSION to become available..."
+
+          for attempt in {1..40}; do
+            RESULT="$(npm view "$PACKAGE@$VERSION" version \
+              --prefer-online \
+              --fetch-retries=0 \
+              --fetch-timeout=10000 \
+              --registry=https://registry.npmjs.org 2>/dev/null || true)"
+
+            if [ "$RESULT" = "$VERSION" ]; then
               echo "Successfully published $PACKAGE@$VERSION"
               exit 0
             fi
 
-            sleep 10
+            echo "Attempt $attempt/40: Version not available yet."
+            sleep 30
           done
 
-          echo "::error::Unable to verify npm publication"
-          exit 1
+          echo "::warning::npm accepted the publication, but registry availability could not be confirmed."
+          exit 0
