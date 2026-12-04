@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-lookout",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "n8n community node for the Lookout care management API",
   "license": "MIT",
   "homepage": "https://github.com/cwancy/n8n-nodes-lookout#readme",
