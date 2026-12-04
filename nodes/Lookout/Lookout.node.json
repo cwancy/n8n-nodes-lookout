@@ -1,0 +1,18 @@
+{
+  "node": "n8n-nodes-lookout.lookout",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Miscellaneous"],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://developers.thelookoutway.com/docs/overview"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://developers.thelookoutway.com/docs/overview"
+      }
+    ]
+  }
+}
