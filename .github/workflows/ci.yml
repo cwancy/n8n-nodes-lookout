@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24.x'
+          node-version: "24.x"
           cache: npm
 
       - name: Install dependencies
@@ -34,3 +34,50 @@ jobs:
 
       - name: Run build
         run: npm run build
+
+  publish-github:
+    name: Publish to GitHub Packages
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+          registry-url: https://npm.pkg.github.com
+          scope: "@cwancy"
+
+      - name: Update npm
+        run: npm install --global npm@latest
+
+      - name: Verify tag matches package version
+        if: github.event_name == 'push'
+        run: test "${GITHUB_REF_NAME#v}" = "$(node -p 'require("./package.json").version')"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Configure GitHub package
+        run: |
+          npm pkg set name="@cwancy/n8n-nodes-lookout"
+          npm pkg set publishConfig.registry="https://npm.pkg.github.com"
+          npm pkg set publishConfig.provenance=false --json
+          npm pkg delete publishConfig.access
+          npm pkg delete scripts.prepublishOnly
+
+      - name: Publish to GitHub Packages
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
