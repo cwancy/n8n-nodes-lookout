@@ -1,5 +1,9 @@
 # n8n-nodes-lookout
 
+[![npm version](https://img.shields.io/npm/v/n8n-nodes-lookout?logo=npm&color=CB3837)](https://www.npmjs.com/package/n8n-nodes-lookout)
+[![npm downloads](https://img.shields.io/npm/dm/n8n-nodes-lookout)](https://www.npmjs.com/package/n8n-nodes-lookout)
+[![npm license](https://img.shields.io/npm/l/n8n-nodes-lookout)](https://www.npmjs.com/package/n8n-nodes-lookout)
+
 This is an n8n community node for the Lookout care management API. It exposes the REST operations documented at [developers.thelookoutway.com](https://developers.thelookoutway.com/docs/overview) as n8n operations.
 
 All logos, trademarks and marketing material relating to Lookout belong solely to The Lookout Way.
