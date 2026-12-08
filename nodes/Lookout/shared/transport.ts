@@ -7,6 +7,18 @@ import { NodeOperationError } from "n8n-workflow";
 import type { LookoutOperationSpec } from "./types";
 
 const NON_ALPHANUMERIC = /[^A-Za-z0-9]+/g;
+const PAGE_PARAM = "page";
+const PER_PAGE_PARAM = "per";
+const FIRST_PAGE = 1;
+const MAX_PER_PAGE = 250;
+const MAX_PAGES = 1000;
+const DEFAULT_LIMIT = 50;
+
+interface PaginationOptions {
+  returnAll: boolean;
+  limit: number;
+  perPage: number;
+}
 
 function parameterName(
   operation: string,
@@ -18,6 +30,72 @@ function parameterName(
     .replace(/^_+|_+$/g, "");
 
   return `${operation}_${section}_${cleaned}`;
+}
+
+function optionName(operation: string, name: string): string {
+  return `${operation}_${name}`;
+}
+
+function readPagination(
+  context: IExecuteFunctions,
+  operation: string,
+  itemIndex: number,
+): PaginationOptions {
+  const returnAll = context.getNodeParameter(
+    optionName(operation, "return_all"),
+    itemIndex,
+    false,
+  ) as boolean;
+
+  if (returnAll) {
+    return { returnAll, limit: 0, perPage: MAX_PER_PAGE };
+  }
+
+  const rawLimit = context.getNodeParameter(
+    optionName(operation, "limit"),
+    itemIndex,
+    DEFAULT_LIMIT,
+  );
+  const requested = Number(rawLimit);
+  const limit =
+    Number.isFinite(requested) && requested > 0
+      ? Math.trunc(requested)
+      : DEFAULT_LIMIT;
+  const perPage = Math.min(limit, MAX_PER_PAGE);
+
+  return { returnAll, limit, perPage };
+}
+
+function readRecords(response: IDataObject): IDataObject[] | undefined {
+  const records = response.data;
+  if (!Array.isArray(records)) {
+    return undefined;
+  }
+
+  return records as IDataObject[];
+}
+
+function readMeta(response: IDataObject): IDataObject | undefined {
+  const meta = response.meta;
+  if (!meta || typeof meta !== "object" || Array.isArray(meta)) {
+    return undefined;
+  }
+
+  return meta as IDataObject;
+}
+
+function readPageCount(response: IDataObject): number | undefined {
+  const pagination = readMeta(response)?.pagination;
+  if (!pagination || typeof pagination !== "object" || Array.isArray(pagination)) {
+    return undefined;
+  }
+
+  const totalPages = (pagination as IDataObject).total_pages;
+  if (typeof totalPages !== "number" || !Number.isFinite(totalPages)) {
+    return undefined;
+  }
+
+  return totalPages;
 }
 
 function parseJson(
@@ -175,6 +253,88 @@ function buildBody(
   return spec.bodyWrapper ? { [spec.bodyWrapper]: body } : body;
 }
 
+async function requestLookout(
+  context: IExecuteFunctions,
+  spec: LookoutOperationSpec,
+  url: string,
+  query: IDataObject,
+  body: IDataObject | undefined,
+): Promise<IDataObject> {
+  const response = await context.helpers.httpRequestWithAuthentication.call(
+    context,
+    "lookoutApi",
+    {
+      method: spec.method as IHttpRequestMethods,
+      url,
+      json: true,
+      ...(Object.keys(query).length > 0 ? { qs: query } : {}),
+      ...(body ? { body } : {}),
+    },
+  );
+
+  return response as IDataObject;
+}
+
+async function executePaginatedOperation(
+  context: IExecuteFunctions,
+  operation: string,
+  spec: LookoutOperationSpec,
+  url: string,
+  query: IDataObject,
+  body: IDataObject | undefined,
+  itemIndex: number,
+): Promise<IDataObject> {
+  const { returnAll, limit, perPage } = readPagination(context, operation, itemIndex);
+  const records: IDataObject[] = [];
+  let meta: IDataObject | undefined;
+  let page = FIRST_PAGE;
+
+  while (true) {
+    const pageQuery = {
+      ...query,
+      [PAGE_PARAM]: page,
+      [PER_PAGE_PARAM]: perPage,
+    };
+    const response = await requestLookout(context, spec, url, pageQuery, body);
+    const batch = readRecords(response);
+
+    if (!batch) {
+      return response;
+    }
+
+    meta = readMeta(response) ?? meta;
+    records.push(...batch);
+
+    if (!returnAll && records.length >= limit) {
+      break;
+    }
+
+    if (batch.length === 0) {
+      break;
+    }
+
+    const totalPages = readPageCount(response);
+
+    if (totalPages !== undefined && page >= totalPages) {
+      break;
+    }
+
+    if (totalPages === undefined && batch.length < perPage) {
+      break;
+    }
+
+    if (page >= MAX_PAGES) {
+      break;
+    }
+
+    page += 1;
+  }
+
+  const data = returnAll ? records : records.slice(0, limit);
+
+  return meta ? { data, meta } : { data };
+}
+
 export async function executeLookoutOperation(
   this: IExecuteFunctions,
   operation: string,
@@ -203,17 +363,17 @@ export async function executeLookoutOperation(
   const query = buildQuery(this, operation, spec, itemIndex);
   const body = buildBody(this, operation, spec, itemIndex);
 
-  const response = await this.helpers.httpRequestWithAuthentication.call(
-    this,
-    "lookoutApi",
-    {
-      method: spec.method as IHttpRequestMethods,
+  if (spec.paginated) {
+    return await executePaginatedOperation(
+      this,
+      operation,
+      spec,
       url,
-      json: true,
-      ...(Object.keys(query).length > 0 ? { qs: query } : {}),
-      ...(body ? { body } : {}),
-    },
-  );
+      query,
+      body,
+      itemIndex,
+    );
+  }
 
-  return response as IDataObject;
+  return await requestLookout(this, spec, url, query, body);
 }

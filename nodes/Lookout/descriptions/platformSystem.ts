@@ -1263,6 +1263,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getprofiles_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getprofiles"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getprofiles_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getprofiles"],
+        getprofiles_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_323",
     type: "collection",
@@ -1282,20 +1314,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getprofiles_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getprofiles_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Search",
@@ -1339,6 +1357,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "listwebhooksubscriptions_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["listwebhooksubscriptions"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "listwebhooksubscriptions_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["listwebhooksubscriptions"],
+        listwebhooksubscriptions_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_329",
     type: "collection",
@@ -1365,20 +1415,6 @@ export const description: INodeProperties[] = [
         type: "string",
         default: "",
         description: "Filter by event_type value. Read more.",
-      },
-      {
-        displayName: "Page",
-        name: "listwebhooksubscriptions_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "listwebhooksubscriptions_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "State",

@@ -750,6 +750,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getticketcategories_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getticketcategories"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getticketcategories_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getticketcategories"],
+        getticketcategories_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_420",
     type: "collection",
@@ -762,20 +794,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getticketcategories_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getticketcategories_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getticketcategories_q_q",
@@ -833,6 +851,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getticketcomments_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getticketcomments"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getticketcomments_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getticketcomments"],
+        getticketcomments_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_440",
     type: "collection",
@@ -846,20 +896,6 @@ export const description: INodeProperties[] = [
     },
     options: [
       {
-        displayName: "Page",
-        name: "getticketcomments_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getticketcomments_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Search",
         name: "getticketcomments_q_q",
         type: "json",
@@ -868,6 +904,38 @@ export const description: INodeProperties[] = [
           "Filter by Search. Provide a JSON object with the keys body, full_name.",
       },
     ],
+  },
+
+  {
+    displayName: "Return All",
+    name: "gettickets_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gettickets"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "gettickets_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gettickets"],
+        gettickets_return_all: [false],
+      },
+    },
   },
 
   {
@@ -921,20 +989,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Due At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "gettickets_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "gettickets_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Search",
@@ -1018,33 +1072,67 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_437",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getticketsnoozes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getticketsnoozes"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getticketsnoozes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getticketsnoozes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getticketsnoozes"],
+        getticketsnoozes_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getticketsnoozes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
+    },
+  },
+
+  {
+    displayName: "Return All",
+    name: "gettickettags_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gettickettags"],
       },
-    ],
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "gettickettags_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gettickettags"],
+        gettickettags_return_all: [false],
+      },
+    },
   },
 
   {
@@ -1060,20 +1148,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "gettickettags_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "gettickettags_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "gettickettags_q_q",
@@ -1098,6 +1172,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The ticket Template ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "gettickettemplates_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gettickettemplates"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "gettickettemplates_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gettickettemplates"],
+        gettickettemplates_return_all: [false],
+      },
+    },
   },
 
   {
@@ -1137,20 +1243,6 @@ export const description: INodeProperties[] = [
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "gettickettemplates_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "gettickettemplates_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Search",
         name: "gettickettemplates_q_q",
         type: "json",
@@ -1185,33 +1277,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_427",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "gettickettemplatetodos_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["gettickettemplatetodos"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "gettickettemplatetodos_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "gettickettemplatetodos_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gettickettemplatetodos"],
+        gettickettemplatetodos_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "gettickettemplatetodos_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -1245,33 +1339,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_444",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "gettickettodos_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["gettickettodos"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "gettickettodos_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "gettickettodos_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gettickettodos"],
+        gettickettodos_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "gettickettodos_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {

@@ -3091,6 +3091,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getevents_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getevents"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getevents_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getevents"],
+        getevents_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_333",
     type: "collection",
@@ -3133,20 +3165,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Locality. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getevents_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getevents_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Postcode",
@@ -3252,6 +3270,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "geteventtimeattendees_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["geteventtimeattendees"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "geteventtimeattendees_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["geteventtimeattendees"],
+        geteventtimeattendees_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_344",
     type: "collection",
@@ -3279,20 +3329,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "geteventtimeattendees_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "geteventtimeattendees_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "State",
@@ -3326,6 +3362,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The event ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "geteventtimes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["geteventtimes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "geteventtimes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["geteventtimes"],
+        geteventtimes_return_all: [false],
+      },
+    },
   },
 
   {
@@ -3374,20 +3442,6 @@ export const description: INodeProperties[] = [
           "Filter by Ending At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "geteventtimes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "geteventtimes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Updated At",
         name: "geteventtimes_q_updated_at",
         type: "json",
@@ -3411,6 +3465,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The group Visit ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "getgroupvisits_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getgroupvisits"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getgroupvisits_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getgroupvisits"],
+        getgroupvisits_return_all: [false],
+      },
+    },
   },
 
   {
@@ -3456,20 +3542,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Locality. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getgroupvisits_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getgroupvisits_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Postcode",
@@ -3575,6 +3647,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getgroupvisittimeattendees_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getgroupvisittimeattendees"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getgroupvisittimeattendees_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getgroupvisittimeattendees"],
+        getgroupvisittimeattendees_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_364",
     type: "collection",
@@ -3602,20 +3706,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getgroupvisittimeattendees_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getgroupvisittimeattendees_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "State",
@@ -3649,6 +3739,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The group Visit ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "getgroupvisittimes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getgroupvisittimes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getgroupvisittimes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getgroupvisittimes"],
+        getgroupvisittimes_return_all: [false],
+      },
+    },
   },
 
   {
@@ -3703,20 +3825,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Invoices Generated At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getgroupvisittimes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getgroupvisittimes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Updated At",
@@ -3805,6 +3913,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getservicerequestmessages_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getservicerequestmessages"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getservicerequestmessages_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getservicerequestmessages"],
+        getservicerequestmessages_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_385",
     type: "collection",
@@ -3855,20 +3995,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by ID. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getservicerequestmessages_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getservicerequestmessages_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Updated At",
@@ -3927,33 +4053,67 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_386",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getservicerequestproposals_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getservicerequestproposals"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getservicerequestproposals_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getservicerequestproposals_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getservicerequestproposals"],
+        getservicerequestproposals_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getservicerequestproposals_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
+    },
+  },
+
+  {
+    displayName: "Return All",
+    name: "getservicerequests_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getservicerequests"],
       },
-    ],
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getservicerequests_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getservicerequests"],
+        getservicerequests_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4037,20 +4197,6 @@ export const description: INodeProperties[] = [
         type: "string",
         default: "",
         description: "Filter by identifier value. Read more.",
-      },
-      {
-        displayName: "Page",
-        name: "getservicerequests_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getservicerequests_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Published At",
@@ -4224,33 +4370,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_391",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getvisitcancelationreasons_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getvisitcancelationreasons"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getvisitcancelationreasons_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getvisitcancelationreasons_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisitcancelationreasons"],
+        getvisitcancelationreasons_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getvisitcancelationreasons_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -4266,6 +4414,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The visit ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "getvisitlogs_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisitlogs"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getvisitlogs_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisitlogs"],
+        getvisitlogs_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4289,20 +4469,6 @@ export const description: INodeProperties[] = [
         description:
           "Filter by Actioned At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
-      {
-        displayName: "Page",
-        name: "getvisitlogs_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getvisitlogs_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
     ],
   },
 
@@ -4319,6 +4485,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The recurrence ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "getvisitrecurrences_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisitrecurrences"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getvisitrecurrences_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisitrecurrences"],
+        getvisitrecurrences_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4359,20 +4557,6 @@ export const description: INodeProperties[] = [
           "Filter by End Time. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "getvisitrecurrences_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getvisitrecurrences_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Rate ID",
         name: "getvisitrecurrences_q_rate_id",
         type: "json",
@@ -4405,6 +4589,38 @@ export const description: INodeProperties[] = [
           "Filter by Worker ID. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
     ],
+  },
+
+  {
+    displayName: "Return All",
+    name: "getvisits_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisits"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getvisits_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisits"],
+        getvisits_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4450,20 +4666,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getvisits_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getvisits_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Projected End Time",

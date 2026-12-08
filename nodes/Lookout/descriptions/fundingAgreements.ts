@@ -393,33 +393,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_304",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getcustomfundingschemes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getcustomfundingschemes"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getcustomfundingschemes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getcustomfundingschemes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getcustomfundingschemes"],
+        getcustomfundingschemes_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getcustomfundingschemes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -438,33 +440,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_296",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getoutlets_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getoutlets"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getoutlets_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getoutlets_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getoutlets"],
+        getoutlets_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getoutlets_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {

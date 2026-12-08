@@ -6,6 +6,7 @@ export interface LookoutOperationSpec {
   queryCollection?: string;
   queryArrays?: string[];
   queryObjects?: string[];
+  paginated?: boolean;
   bodyRequired?: string[];
   bodyOptional?: string[];
   bodyCollection?: string;

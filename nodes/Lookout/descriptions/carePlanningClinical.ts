@@ -399,6 +399,38 @@ export const description: INodeProperties[] = [
 	},
 
 	{
+		displayName: 'Return All',
+		name: 'getcareplantemplates_return_all',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: {
+			show: {
+				resource: [resource],
+				operation: ['getcareplantemplates'],
+			},
+		},
+	},
+
+	{
+		displayName: 'Limit',
+		name: 'getcareplantemplates_limit',
+		type: 'number',
+		default: 50,
+		description: 'Max number of results to return',
+		typeOptions: {
+			minValue: 1,
+		},
+		displayOptions: {
+			show: {
+				resource: [resource],
+				operation: ['getcareplantemplates'],
+				getcareplantemplates_return_all: [false],
+			},
+		},
+	},
+
+	{
 		displayName: 'Filters',
 		name: 'filters_103',
 		type: 'collection',
@@ -440,20 +472,6 @@ export const description: INodeProperties[] = [
 			description: 'Filter by Key. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.',
 		},
 		{
-			displayName: 'Page',
-			name: 'getcareplantemplates_q_page',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by page',
-		},
-		{
-			displayName: 'Per Page',
-			name: 'getcareplantemplates_q_per',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by per Page',
-		},
-		{
 			displayName: 'Updated At',
 			name: 'getcareplantemplates_q_updated_at',
 			type: 'json',
@@ -464,33 +482,35 @@ export const description: INodeProperties[] = [
 	},
 
 	{
-		displayName: 'Filters',
-		name: 'filters_109',
-		type: 'collection',
-		placeholder: 'Add Filter',
-		default: {},
+		displayName: 'Return All',
+		name: 'gethelpplancategories_return_all',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
 		displayOptions: {
 			show: {
 				resource: [resource],
 				operation: ['gethelpplancategories'],
 			},
 		},
-		options: [
-		{
-			displayName: 'Page',
-			name: 'gethelpplancategories_q_page',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by page',
+	},
+
+	{
+		displayName: 'Limit',
+		name: 'gethelpplancategories_limit',
+		type: 'number',
+		default: 50,
+		description: 'Max number of results to return',
+		typeOptions: {
+			minValue: 1,
 		},
-		{
-			displayName: 'Per Page',
-			name: 'gethelpplancategories_q_per',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by per Page',
+		displayOptions: {
+			show: {
+				resource: [resource],
+				operation: ['gethelpplancategories'],
+				gethelpplancategories_return_all: [false],
+			},
 		},
-		],
 	},
 
 	{
@@ -509,33 +529,35 @@ export const description: INodeProperties[] = [
 	},
 
 	{
-		displayName: 'Filters',
-		name: 'filters_113',
-		type: 'collection',
-		placeholder: 'Add Filter',
-		default: {},
+		displayName: 'Return All',
+		name: 'gethelpplanriskcategories_return_all',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
 		displayOptions: {
 			show: {
 				resource: [resource],
 				operation: ['gethelpplanriskcategories'],
 			},
 		},
-		options: [
-		{
-			displayName: 'Page',
-			name: 'gethelpplanriskcategories_q_page',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by page',
+	},
+
+	{
+		displayName: 'Limit',
+		name: 'gethelpplanriskcategories_limit',
+		type: 'number',
+		default: 50,
+		description: 'Max number of results to return',
+		typeOptions: {
+			minValue: 1,
 		},
-		{
-			displayName: 'Per Page',
-			name: 'gethelpplanriskcategories_q_per',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by per Page',
+		displayOptions: {
+			show: {
+				resource: [resource],
+				operation: ['gethelpplanriskcategories'],
+				gethelpplanriskcategories_return_all: [false],
+			},
 		},
-		],
 	},
 
 	{
@@ -569,33 +591,35 @@ export const description: INodeProperties[] = [
 	},
 
 	{
-		displayName: 'Filters',
-		name: 'filters_118',
-		type: 'collection',
-		placeholder: 'Add Filter',
-		default: {},
+		displayName: 'Return All',
+		name: 'getincidents_return_all',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
 		displayOptions: {
 			show: {
 				resource: [resource],
 				operation: ['getincidents'],
 			},
 		},
-		options: [
-		{
-			displayName: 'Page',
-			name: 'getincidents_q_page',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by page',
+	},
+
+	{
+		displayName: 'Limit',
+		name: 'getincidents_limit',
+		type: 'number',
+		default: 50,
+		description: 'Max number of results to return',
+		typeOptions: {
+			minValue: 1,
 		},
-		{
-			displayName: 'Per Page',
-			name: 'getincidents_q_per',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by per Page',
+		displayOptions: {
+			show: {
+				resource: [resource],
+				operation: ['getincidents'],
+				getincidents_return_all: [false],
+			},
 		},
-		],
 	},
 
 	{

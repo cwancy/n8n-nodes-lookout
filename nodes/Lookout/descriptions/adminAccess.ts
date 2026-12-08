@@ -396,33 +396,35 @@ export const description: INodeProperties[] = [
 	},
 
 	{
-		displayName: 'Filters',
-		name: 'filters_0',
-		type: 'collection',
-		placeholder: 'Add Filter',
-		default: {},
+		displayName: 'Return All',
+		name: 'getaccessroles_return_all',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
 		displayOptions: {
 			show: {
 				resource: [resource],
 				operation: ['getaccessroles'],
 			},
 		},
-		options: [
-		{
-			displayName: 'Page',
-			name: 'getaccessroles_q_page',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by page',
+	},
+
+	{
+		displayName: 'Limit',
+		name: 'getaccessroles_limit',
+		type: 'number',
+		default: 50,
+		description: 'Max number of results to return',
+		typeOptions: {
+			minValue: 1,
 		},
-		{
-			displayName: 'Per Page',
-			name: 'getaccessroles_q_per',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by per Page',
+		displayOptions: {
+			show: {
+				resource: [resource],
+				operation: ['getaccessroles'],
+				getaccessroles_return_all: [false],
+			},
 		},
-		],
 	},
 
 	{
@@ -471,6 +473,38 @@ export const description: INodeProperties[] = [
 	},
 
 	{
+		displayName: 'Return All',
+		name: 'getstaffers_return_all',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: {
+			show: {
+				resource: [resource],
+				operation: ['getstaffers'],
+			},
+		},
+	},
+
+	{
+		displayName: 'Limit',
+		name: 'getstaffers_limit',
+		type: 'number',
+		default: 50,
+		description: 'Max number of results to return',
+		typeOptions: {
+			minValue: 1,
+		},
+		displayOptions: {
+			show: {
+				resource: [resource],
+				operation: ['getstaffers'],
+				getstaffers_return_all: [false],
+			},
+		},
+	},
+
+	{
 		displayName: 'Filters',
 		name: 'filters_13',
 		type: 'collection',
@@ -483,20 +517,6 @@ export const description: INodeProperties[] = [
 			},
 		},
 		options: [
-		{
-			displayName: 'Page',
-			name: 'getstaffers_q_page',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by page',
-		},
-		{
-			displayName: 'Per Page',
-			name: 'getstaffers_q_per',
-			type: 'number',
-			default: 0,
-			description: 'Filter results by per Page',
-		},
 		{
 			displayName: 'Search',
 			name: 'getstaffers_q_q',

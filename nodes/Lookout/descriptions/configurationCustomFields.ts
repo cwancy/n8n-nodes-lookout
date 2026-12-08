@@ -3142,33 +3142,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_207",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getarchivereasons_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getarchivereasons"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getarchivereasons_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getarchivereasons_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getarchivereasons"],
+        getarchivereasons_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getarchivereasons_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -3187,6 +3189,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getawardrulecustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getawardrulecustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getawardrulecustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getawardrulecustomattributes"],
+        getawardrulecustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_213",
     type: "collection",
@@ -3199,20 +3233,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getawardrulecustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getawardrulecustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getawardrulecustomattributes_q_q",
@@ -3240,6 +3260,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getclientcustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientcustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientcustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientcustomattributes"],
+        getclientcustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_217",
     type: "collection",
@@ -3252,20 +3304,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getclientcustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getclientcustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getclientcustomattributes_q_q",
@@ -3293,6 +3331,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getcommunitycustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getcommunitycustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getcommunitycustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getcommunitycustomattributes"],
+        getcommunitycustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_221",
     type: "collection",
@@ -3305,20 +3375,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getcommunitycustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getcommunitycustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getcommunitycustomattributes_q_q",
@@ -3346,33 +3402,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_269",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getcustomformsrequests_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getcustomformsrequests"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getcustomformsrequests_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getcustomformsrequests_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getcustomformsrequests"],
+        getcustomformsrequests_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getcustomformsrequests_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -3391,33 +3449,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_271",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getcustomformsresponses_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getcustomformsresponses"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getcustomformsresponses_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getcustomformsresponses_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getcustomformsresponses"],
+        getcustomformsresponses_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getcustomformsresponses_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -3436,33 +3496,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_275",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getcustomformstemplates_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getcustomformstemplates"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getcustomformstemplates_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getcustomformstemplates_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getcustomformstemplates"],
+        getcustomformstemplates_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getcustomformstemplates_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -3496,6 +3558,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "geteventcustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["geteventcustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "geteventcustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["geteventcustomattributes"],
+        geteventcustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_225",
     type: "collection",
@@ -3508,20 +3602,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "geteventcustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "geteventcustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "geteventcustomattributes_q_q",
@@ -3549,6 +3629,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getfundingschemecustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getfundingschemecustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getfundingschemecustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getfundingschemecustomattributes"],
+        getfundingschemecustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_229",
     type: "collection",
@@ -3562,20 +3674,6 @@ export const description: INodeProperties[] = [
     },
     options: [
       {
-        displayName: "Page",
-        name: "getfundingschemecustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getfundingschemecustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Search",
         name: "getfundingschemecustomattributes_q_q",
         type: "json",
@@ -3587,33 +3685,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_282",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getnotebookcategories_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getnotebookcategories"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getnotebookcategories_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getnotebookcategories_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getnotebookcategories"],
+        getnotebookcategories_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getnotebookcategories_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -3647,6 +3747,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getprofilecustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getprofilecustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getprofilecustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getprofilecustomattributes"],
+        getprofilecustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_233",
     type: "collection",
@@ -3659,20 +3791,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getprofilecustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getprofilecustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getprofilecustomattributes_q_q",
@@ -3700,6 +3818,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getpurchaseordercustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getpurchaseordercustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getpurchaseordercustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getpurchaseordercustomattributes"],
+        getpurchaseordercustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_237",
     type: "collection",
@@ -3712,20 +3862,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getpurchaseordercustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getpurchaseordercustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getpurchaseordercustomattributes_q_q",
@@ -3753,6 +3889,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getpurchaseorderlinecustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getpurchaseorderlinecustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getpurchaseorderlinecustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getpurchaseorderlinecustomattributes"],
+        getpurchaseorderlinecustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_241",
     type: "collection",
@@ -3765,20 +3933,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getpurchaseorderlinecustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getpurchaseorderlinecustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getpurchaseorderlinecustomattributes_q_q",
@@ -3806,6 +3960,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getratecustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getratecustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getratecustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getratecustomattributes"],
+        getratecustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_245",
     type: "collection",
@@ -3818,20 +4004,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getratecustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getratecustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getratecustomattributes_q_q",
@@ -3859,6 +4031,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getrosteritemcustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getrosteritemcustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getrosteritemcustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getrosteritemcustomattributes"],
+        getrosteritemcustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_249",
     type: "collection",
@@ -3871,20 +4075,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getrosteritemcustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getrosteritemcustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getrosteritemcustomattributes_q_q",
@@ -3912,6 +4102,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getstaffercustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getstaffercustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getstaffercustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getstaffercustomattributes"],
+        getstaffercustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_253",
     type: "collection",
@@ -3924,20 +4146,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getstaffercustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getstaffercustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getstaffercustomattributes_q_q",
@@ -3965,6 +4173,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getsupplierinvoicecustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getsupplierinvoicecustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getsupplierinvoicecustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getsupplierinvoicecustomattributes"],
+        getsupplierinvoicecustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_268",
     type: "collection",
@@ -3978,20 +4218,6 @@ export const description: INodeProperties[] = [
     },
     options: [
       {
-        displayName: "Page",
-        name: "getsupplierinvoicecustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getsupplierinvoicecustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Search",
         name: "getsupplierinvoicecustomattributes_q_q",
         type: "json",
@@ -4000,6 +4226,38 @@ export const description: INodeProperties[] = [
           "Filter by Search. Provide a JSON object with the keys field_type, key, name, required, unique.",
       },
     ],
+  },
+
+  {
+    displayName: "Return All",
+    name: "getthirdpartylinks_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getthirdpartylinks"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getthirdpartylinks_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getthirdpartylinks"],
+        getthirdpartylinks_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4039,20 +4297,6 @@ export const description: INodeProperties[] = [
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "getthirdpartylinks_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getthirdpartylinks_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Updated At",
         name: "getthirdpartylinks_q_updated_at",
         type: "json",
@@ -4079,6 +4323,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getvisitcustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisitcustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getvisitcustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getvisitcustomattributes"],
+        getvisitcustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_257",
     type: "collection",
@@ -4091,20 +4367,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getvisitcustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getvisitcustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getvisitcustomattributes_q_q",
@@ -4132,6 +4394,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getworkercustomattributes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getworkercustomattributes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getworkercustomattributes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getworkercustomattributes"],
+        getworkercustomattributes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_261",
     type: "collection",
@@ -4144,20 +4438,6 @@ export const description: INodeProperties[] = [
       },
     },
     options: [
-      {
-        displayName: "Page",
-        name: "getworkercustomattributes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getworkercustomattributes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
       {
         displayName: "Search",
         name: "getworkercustomattributes_q_q",

@@ -42,6 +42,8 @@ Operations are grouped by the same categories used in the Lookout API reference.
 
 Each operation maps to one endpoint. List operations expose the endpoint filters in a Filters collection. Filters that use Lookout's operators (`eq`, `ne`, `gt`, `gte`, `lt`, `lte`) take a JSON object, for example `{"gte":"2024-01-01"}`, which is sent as `created_at[gte]=2024-01-01`. Array filters take a JSON array, for example `[1,2]`, which is sent as repeated `ids[]` parameters.
 
+List operations page through results for you. Return All fetches every page, while Limit caps how many records are returned when Return All is off. The node sends the `page` and `per` query parameters itself, requesting up to 250 records per page, and returns the collected records in `data` alongside the `meta` pagination block of the last page it requested.
+
 Create and update operations send required fields as individual parameters and remaining fields in an Additional Fields or Update Fields collection. Request bodies are wrapped in the `data` object that the Lookout API expects.
 
 ## Credentials
@@ -60,7 +62,7 @@ Requires n8n with community node support and `n8nNodesApiVersion` 1.
 
 ## Usage
 
-Select a resource, then an operation. List operations accept pagination filters (`page`, `per`) and any endpoint-specific filters. Refer to the [Lookout API reference](https://developers.thelookoutway.com/reference) for the fields each endpoint accepts.
+Select a resource, then an operation. List operations return up to Limit records, or every record when Return All is enabled, and accept any endpoint-specific filters in the Filters collection. Refer to the [Lookout API reference](https://developers.thelookoutway.com/reference) for the fields each endpoint accepts.
 
 ## Releasing
 

@@ -3906,6 +3906,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getactivityfeeditems_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getactivityfeeditems"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getactivityfeeditems_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getactivityfeeditems"],
+        getactivityfeeditems_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_119",
     type: "collection",
@@ -3933,20 +3965,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Item Action. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getactivityfeeditems_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getactivityfeeditems_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Subject ID",
@@ -4005,33 +4023,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_140",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getclientagreementrequests_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getclientagreementrequests"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclientagreementrequests_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientagreementrequests_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientagreementrequests"],
+        getclientagreementrequests_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getclientagreementrequests_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -4125,33 +4145,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_181",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getclientcareplancustomevents_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getclientcareplancustomevents"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclientcareplancustomevents_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientcareplancustomevents_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientcareplancustomevents"],
+        getclientcareplancustomevents_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getclientcareplancustomevents_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -4170,33 +4192,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_133",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getclientcareteam_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getclientcareteam"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclientcareteam_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientcareteam_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientcareteam"],
+        getclientcareteam_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getclientcareteam_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -4245,33 +4269,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_151",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getclientfundingschemes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getclientfundingschemes"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclientfundingschemes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientfundingschemes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientfundingschemes"],
+        getclientfundingschemes_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getclientfundingschemes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -4290,33 +4316,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_161",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getclientincompatibilities_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getclientincompatibilities"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclientincompatibilities_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientincompatibilities_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientincompatibilities"],
+        getclientincompatibilities_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getclientincompatibilities_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -4332,6 +4360,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The client ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "getclientinvoices_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientinvoices"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientinvoices_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientinvoices"],
+        getclientinvoices_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4388,20 +4448,6 @@ export const description: INodeProperties[] = [
           "Filter by Issuer ID. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "getclientinvoices_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getclientinvoices_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Recipient ID",
         name: "getclientinvoices_q_recipient_id",
         type: "json",
@@ -4434,6 +4480,38 @@ export const description: INodeProperties[] = [
           "Filter by Updated At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
     ],
+  },
+
+  {
+    displayName: "Return All",
+    name: "getclientleaves_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientleaves"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientleaves_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientleaves"],
+        getclientleaves_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4474,20 +4552,6 @@ export const description: INodeProperties[] = [
           "Filter by End Date. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "getclientleaves_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getclientleaves_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Start Date",
         name: "getclientleaves_q_start_date",
         type: "json",
@@ -4522,6 +4586,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getclientnotes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientnotes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientnotes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientnotes"],
+        getclientnotes_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_168",
     type: "collection",
@@ -4535,20 +4631,6 @@ export const description: INodeProperties[] = [
     },
     options: [
       {
-        displayName: "Page",
-        name: "getclientnotes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getclientnotes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Search",
         name: "getclientnotes_q_q",
         type: "json",
@@ -4557,6 +4639,38 @@ export const description: INodeProperties[] = [
           "Filter by Search. Provide a JSON object with the keys body, full_name, title.",
       },
     ],
+  },
+
+  {
+    displayName: "Return All",
+    name: "getclients_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclients"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclients_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclients"],
+        getclients_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4644,20 +4758,6 @@ export const description: INodeProperties[] = [
           "Filter by Next Review On. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "getclients_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getclients_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Plan ID",
         name: "getclients_q_plan_id",
         type: "json",
@@ -4722,33 +4822,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_155",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getclientsahfundingsources_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getclientsahfundingsources"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclientsahfundingsources_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientsahfundingsources_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientsahfundingsources"],
+        getclientsahfundingsources_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getclientsahfundingsources_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -4782,36 +4884,6 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_174",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
-    displayOptions: {
-      show: {
-        resource: [resource],
-        operation: ["getclienttimetrackinglog"],
-      },
-    },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclienttimetrackinglog_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getclienttimetrackinglog_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
-  },
-
-  {
     displayName: "Client ID",
     name: "getclienttimetrackinglogs_p_client_id",
     type: "string",
@@ -4827,33 +4899,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_172",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getclienttimetrackinglogs_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getclienttimetrackinglogs"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclienttimetrackinglogs_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclienttimetrackinglogs_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclienttimetrackinglogs"],
+        getclienttimetrackinglogs_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getclienttimetrackinglogs_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -4869,6 +4943,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The client ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "getclienttrackedexpenses_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclienttrackedexpenses"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclienttrackedexpenses_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclienttrackedexpenses"],
+        getclienttrackedexpenses_return_all: [false],
+      },
+    },
   },
 
   {
@@ -4905,20 +5011,6 @@ export const description: INodeProperties[] = [
         type: "boolean",
         default: false,
         description: "Whether to filter by invoiced",
-      },
-      {
-        displayName: "Page",
-        name: "getclienttrackedexpenses_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getclienttrackedexpenses_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Sah Funding Source Code",
@@ -4988,33 +5080,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_177",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getclientworkers_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getclientworkers"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getclientworkers_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getclientworkers_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getclientworkers"],
+        getclientworkers_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getclientworkers_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -5030,6 +5124,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The cohort ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "getcohorts_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getcohorts"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getcohorts_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getcohorts"],
+        getcohorts_return_all: [false],
+      },
+    },
   },
 
   {
@@ -5069,20 +5195,6 @@ export const description: INodeProperties[] = [
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "getcohorts_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getcohorts_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Search",
         name: "getcohorts_q_q",
         type: "json",
@@ -5117,6 +5229,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "getexternalactivityitems_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getexternalactivityitems"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getexternalactivityitems_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getexternalactivityitems"],
+        getexternalactivityitems_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_121",
     type: "collection",
@@ -5144,20 +5288,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getexternalactivityitems_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getexternalactivityitems_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Subject ID",
@@ -5201,33 +5331,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_146",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getfinanceaccounts_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getfinanceaccounts"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getfinanceaccounts_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getfinanceaccounts_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getfinanceaccounts"],
+        getfinanceaccounts_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getfinanceaccounts_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -5246,33 +5378,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_148",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getfinancetransactions_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getfinancetransactions"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getfinancetransactions_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getfinancetransactions_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getfinancetransactions"],
+        getfinancetransactions_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getfinancetransactions_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -5321,33 +5455,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_195",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getfocalassessments_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getfocalassessments"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getfocalassessments_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getfocalassessments_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getfocalassessments"],
+        getfocalassessments_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getfocalassessments_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -5381,6 +5517,38 @@ export const description: INodeProperties[] = [
   },
 
   {
+    displayName: "Return All",
+    name: "gethelpplanentries_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gethelpplanentries"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "gethelpplanentries_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gethelpplanentries"],
+        gethelpplanentries_return_all: [false],
+      },
+    },
+  },
+
+  {
     displayName: "Filters",
     name: "filters_158",
     type: "collection",
@@ -5408,20 +5576,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "gethelpplanentries_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "gethelpplanentries_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "Search",
@@ -5458,33 +5612,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_185",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "gethelpplanrisks_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["gethelpplanrisks"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "gethelpplanrisks_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "gethelpplanrisks_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["gethelpplanrisks"],
+        gethelpplanrisks_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "gethelpplanrisks_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
@@ -5500,6 +5656,38 @@ export const description: INodeProperties[] = [
       },
     },
     description: "The note ID to use in the request path",
+  },
+
+  {
+    displayName: "Return All",
+    name: "getnotes_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getnotes"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getnotes_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getnotes"],
+        getnotes_return_all: [false],
+      },
+    },
   },
 
   {
@@ -5531,20 +5719,6 @@ export const description: INodeProperties[] = [
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
       {
-        displayName: "Page",
-        name: "getnotes_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getnotes_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-      {
         displayName: "Search",
         name: "getnotes_q_q",
         type: "json",
@@ -5561,6 +5735,38 @@ export const description: INodeProperties[] = [
           "Filter by Updated At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
       },
     ],
+  },
+
+  {
+    displayName: "Return All",
+    name: "getobservations_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getobservations"],
+      },
+    },
+  },
+
+  {
+    displayName: "Limit",
+    name: "getobservations_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getobservations"],
+        getobservations_return_all: [false],
+      },
+    },
   },
 
   {
@@ -5591,20 +5797,6 @@ export const description: INodeProperties[] = [
         default: "{}",
         description:
           "Filter by Created At. Provide a JSON object with the keys eq, gt, gte, lt, lte, ne.",
-      },
-      {
-        displayName: "Page",
-        name: "getobservations_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
-      },
-      {
-        displayName: "Per Page",
-        name: "getobservations_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
       },
       {
         displayName: "State",
@@ -5686,33 +5878,35 @@ export const description: INodeProperties[] = [
   },
 
   {
-    displayName: "Filters",
-    name: "filters_205",
-    type: "collection",
-    placeholder: "Add Filter",
-    default: {},
+    displayName: "Return All",
+    name: "getsurveys_return_all",
+    type: "boolean",
+    default: false,
+    description: "Whether to return all results or only up to a given limit",
     displayOptions: {
       show: {
         resource: [resource],
         operation: ["getsurveys"],
       },
     },
-    options: [
-      {
-        displayName: "Page",
-        name: "getsurveys_q_page",
-        type: "number",
-        default: 0,
-        description: "Filter results by page",
+  },
+
+  {
+    displayName: "Limit",
+    name: "getsurveys_limit",
+    type: "number",
+    default: 50,
+    description: "Max number of results to return",
+    typeOptions: {
+      minValue: 1,
+    },
+    displayOptions: {
+      show: {
+        resource: [resource],
+        operation: ["getsurveys"],
+        getsurveys_return_all: [false],
       },
-      {
-        displayName: "Per Page",
-        name: "getsurveys_q_per",
-        type: "number",
-        default: 0,
-        description: "Filter results by per Page",
-      },
-    ],
+    },
   },
 
   {
